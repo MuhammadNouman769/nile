@@ -1,0 +1,12 @@
+[Unit]
+Description=Nile Beverages & Foods website
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/nile
+ExecStart=/srv/nile/venv/bin/gunicorn core.wsgi:application --bind 127.0.0.1:8000 --workers 2
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

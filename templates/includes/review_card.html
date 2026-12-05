@@ -1,0 +1,6 @@
+<article class="card review {{ r.product.brand }}">
+  <div class="row between"><span class="stars" role="img" aria-label="{{ r.rating }} out of 5 stars">{% for s in "12345" %}<i{% if forloop.counter <= r.rating %} class="full"{% endif %}>★</i>{% endfor %}</span>{% if r.is_demo %}<span class="sample-tag" title="Dummy review for testing. Not from a real customer.">Sample</span>{% endif %}</div>
+  <p class="quote">{{ r.comment }}</p>
+  {% if r.reply %}<p class="reply"><b>Our reply:</b> {{ r.reply }}</p>{% endif %}
+  <div class="who"><span class="avatar" aria-hidden="true">{{ r.name|slice:":1"|upper }}</span><span><b>{{ r.name }}</b><small><a href="{{ r.product.get_absolute_url }}">{{ r.product.name }}</a> · {{ r.created_at|date:"j M Y" }}</small></span></div>
+</article>

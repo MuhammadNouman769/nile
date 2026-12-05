@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Contact us{% endblock %}
+{% block content %}<section class="wrap section"><h1 class="serif">Contact us</h1><div class="grid two">
+<form method="post" class="card pad">{% csrf_token %}{% include "includes/form.html" %}<button class="btn btn-dark">Send message</button></form>
+<div class="card pad"><h2>Reach us</h2><p>{{ site.address }}{% if site.city %}, {{ site.city }}{% endif %}<br>{{ site.phone }}<br>{{ site.email }}{% if site.hours %}<br>{{ site.hours }}{% endif %}</p><p class="socials">{% for name, url in site.social_links %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% endfor %}</p>{% if site.whatsapp %}<p><a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></p>{% endif %}{% if site.map_url %}<p><a href="{{ site.map_url }}" target="_blank" rel="noopener">Open in Google Maps →</a></p>{% endif %}</div></div></section>{% endblock %}

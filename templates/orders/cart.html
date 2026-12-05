@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}{% block robots %}noindex{% endblock %}
+{% block content %}
+<section class="wrap section narrow"><h1 class="serif">Your cart</h1>
+{% for p in problems %}<p class="msg error">{{ p }}</p>{% endfor %}
+{% for l in lines %}<div class="card line"><img src="{{ l.product.image_url }}" alt=""><div class="grow"><b>{{ l.product.name }}{% if l.bundle %}, {{ l.bundle.name }}{% endif %}</b><div class="muted">{% if l.bundle %}Rs {{ l.unit|floatformat:"0g" }} per bundle · {{ l.units }} {{ l.product.unit_word }}s{% if l.saved %} · you save Rs {{ l.saved|floatformat:"0g" }}{% endif %}{% else %}Rs {{ l.unit|floatformat:"0g" }} per {{ l.product.unit_word }}{% endif %}</div></div>
+<form method="post" action="{% url 'orders:cart_update' l.key %}" class="inline">{% csrf_token %}<input class="qty" type="number" name="qty" value="{{ l.qty }}" min="0" max="9999" aria-label="{% if l.bundle %}Bundles{% else %}Quantity{% endif %} of {{ l.product.name }}"><button class="btn btn-line">Update</button></form>
+<b>Rs {{ l.total|floatformat:"0g" }}</b>
+<form method="post" action="{% url 'orders:cart_update' l.key %}">{% csrf_token %}<input type="hidden" name="qty" value="0"><button class="link-btn">Remove</button></form></div>
+{% empty %}<p>Your cart is empty. <a href="{% url 'water:store' %}">Water store</a> · <a href="{% url 'honey:store' %}">Honey store</a></p>{% endfor %}
+{% if lines %}<div class="card pad right"><p>{{ units }} items{% if litres %} · {{ litres|floatformat:"-1" }} litres of water{% endif %}</p><p>Subtotal: Rs {{ subtotal|floatformat:"0g" }}<br>Delivery: Rs {{ fee|floatformat:"0g" }}</p><p class="big">Total: Rs {{ total|floatformat:"0g" }}</p>
+{% if problems %}<p class="muted">Fix the points above to continue.</p>{% else %}<a class="btn btn-dark" href="{% url 'orders:checkout' %}">Checkout</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Natural Honey Store{% endblock %}
+{% block content %}
+<section class="honey-hero drip-zone">
+  <div class="copy"><p class="eyebrow amber">Natural Honey</p><h1 class="serif">From the hive<br>to <i>your table.</i></h1><p class="muted">Pick your jar: 1 KG, half KG or Pao.</p><a class="btn btn-honey" href="#jars">Shop jars</a> <a class="btn btn-line" href="{% url 'honey:story' %}">Our honey story →</a></div>
+  <div class="jar-stage" aria-hidden="true"><img class="jar float" src="{% static 'images/honey/1kg.svg' %}" alt=""><img class="dipper" src="{% static 'images/honey/dipper.svg' %}" alt=""><span class="drip"></span></div>
+</section>
+<div id="jars"></div><section class="wrap section" id="products"><h2 class="serif">Choose your jar</h2>
+  {% include "includes/filters.html" %}
+  <div class="grid cards arches">{% for p in products %}{% include "includes/product_card.html" %}{% empty %}<p>No jars match.</p>{% endfor %}</div>
+</section>
+{% include "includes/reviews.html" with heading="Honey reviews" %}
+<section class="wrap section"><div class="finder"><p class="eyebrow">Find your jar</p><h2 class="serif">How many people use honey at home?</h2>
+<div class="row wrapline"><button type="button" data-jar="Pao">1 person</button><button type="button" data-jar="Half KG">2–3 people</button><button type="button" data-jar="1 KG">4 or more</button></div><p class="big" id="jar-answer" aria-live="polite"></p></div></section>
+{% endblock %}

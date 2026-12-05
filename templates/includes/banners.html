@@ -1,0 +1,6 @@
+{% if banners %}
+<section class="wrap slider" aria-label="Offers">
+  {% for b in banners %}<a class="slide hero-banner banner-{{ b.brand }}{% if b.image %} has-img{% endif %}" href="{{ b.target }}" {% if not forloop.first %}hidden{% endif %}>
+    {% if b.image %}<img src="{{ b.image.url }}" alt="">{% endif %}<div><h2 class="serif">{{ b.title }}</h2><p>{{ b.subtitle }}</p>{% if b.button_text %}<span class="btn btn-line">{{ b.button_text }}</span>{% endif %}</div></a>{% endfor %}
+</section>
+{% endif %}

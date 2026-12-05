@@ -1,0 +1,4 @@
+{% extends "dashboard/base.html" %}
+{% block content %}<div class="row between"><h1>Subscribers ({{ active }} active)</h1><a class="btn btn-line" href="?export=csv" data-full>Export email list (CSV)</a></div><div class="grid two">
+<form method="post" class="card pad self-start" data-confirm="Send this email to all active subscribers?">{% csrf_token %}<h2>Send newsletter</h2>{% include "includes/form.html" %}<button class="btn btn-dark">Send</button></form>
+<section class="card pad-s scroll"><h2>List</h2><table>{% for s in page %}<tr><td>{{ s.email }}</td><td>{% if s.unsubscribed %}Unsubscribed{% elif s.confirmed %}Active{% else %}Waiting to confirm{% endif %}</td></tr>{% endfor %}</table>{% include "dashboard/_pager.html" %}<h2>Sent campaigns</h2><table>{% for c in campaigns %}<tr><td>{{ c.subject }}</td><td>{{ c.sent_count }} sent · {{ c.failed_count }} failed</td></tr>{% empty %}<tr><td>None yet.</td></tr>{% endfor %}</table></section></div>{% endblock %}

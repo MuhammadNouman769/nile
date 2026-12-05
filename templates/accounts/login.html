@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Staff login{% endblock %}{% block robots %}noindex{% endblock %}
+{% block content %}<section class="wrap section login"><form method="post" class="card pad" data-full>{% csrf_token %}<img class="login-logo" src="{{ logo_url }}" alt="{{ site.company_name }}"><h1 class="serif">Staff login</h1>{% include "includes/form.html" %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-dark">Log in</button></form></section>{% endblock %}

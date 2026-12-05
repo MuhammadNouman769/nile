@@ -1,0 +1,5 @@
+<div class="card pad review-summary">
+  <div class="score"><b>{{ stats.average|floatformat:1 }}</b><span class="stars">{% for s in "12345" %}<i{% if forloop.counter <= stats.stars %} class="full"{% endif %}>★</i>{% endfor %}</span><small class="muted">{{ stats.total }} review{{ stats.total|pluralize }}</small></div>
+  <div class="star-bars">{% for b in stats.bars %}<div class="star-bar"><span>{{ b.star }}★</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><span>{{ b.count }}</span></div>{% endfor %}</div>
+</div>
+{% if stats.has_sample %}<p class="sample-note">Reviews marked “Sample” are dummy data for testing. Delete them from the dashboard before launch.</p>{% endif %}

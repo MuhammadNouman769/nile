@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}About us{% endblock %}
+{% block content %}<section class="wrap section narrow about"><h1 class="serif">About us</h1><p class="big">{{ site.company_name }}: one business, two crafts. AquaNile water and Natural Honey.</p><div class="grid two">
+<div class="card pad water"><img src="{% static 'images/branding/aquanile.svg' %}" alt="AquaNile"><h2>AquaNile Water Plant</h2><p>[Client: when the plant started, where it is and who it serves]</p><a class="btn btn-water" href="{% url 'water:plant' %}">See our plant →</a></div>
+<div class="card pad honey"><img src="{% static 'images/branding/natural-honey.svg' %}" alt="Natural Honey"><h2 class="serif">Natural Honey</h2><p>[Client: where the honey comes from and who collects it]</p><a class="btn btn-honey" href="{% url 'honey:story' %}">Read the honey story →</a></div></div></section>{% endblock %}

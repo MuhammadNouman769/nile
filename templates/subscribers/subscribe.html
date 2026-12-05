@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block robots %}noindex{% endblock %}
+{% block content %}<section class="wrap section narrow center"><h1 class="serif">New deals, straight to your inbox</h1><form method="post" class="inline center-row">{% csrf_token %}<input type="email" name="email" required placeholder="you@example.com" aria-label="Email"><button class="btn btn-dark">Subscribe</button></form><p class="muted">We ask you to confirm by email. You can unsubscribe any time.</p></section>{% endblock %}

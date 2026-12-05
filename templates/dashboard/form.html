@@ -1,0 +1,2 @@
+{% extends "dashboard/base.html" %}
+{% block content %}<h1>{{ title }}</h1><form method="post" enctype="multipart/form-data" class="card pad form-grid">{% csrf_token %}{% include "includes/form.html" %}<div><button class="btn btn-dark">{{ button }}</button></div></form>{% endblock %}

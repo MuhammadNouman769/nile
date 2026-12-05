@@ -1,0 +1,11 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Bill {{ order.number }}</title><link rel="stylesheet" href="{% static 'css/base.css' %}"><link rel="stylesheet" href="{% static 'css/bill.css' %}">
+{% if thermal %}<style>@page{size:80mm auto;margin:3mm}</style>{% else %}<style>@page{size:A4;margin:14mm}</style>{% endif %}</head>
+<body class="{% if thermal %}thermal{% else %}a4{% endif %}">
+<div class="noprint bill-actions"><button class="btn btn-dark" onclick="print()">Print / save as PDF</button><a class="btn btn-line" href="?{% if not thermal %}size=80{% endif %}">{% if thermal %}A4 view{% else %}80 mm receipt view{% endif %}</a></div>
+<header class="bill-head"><img src="{{ logo_url }}" alt="{{ site.company_name }}"><div><b class="company">{{ site.company_name }}</b><br>{{ site.address }}{% if site.city %}, {{ site.city }}{% endif %}<br>{{ site.phone }}{% if site.email %} · {{ site.email }}{% endif %}{% if site.tax_number %}<br>NTN: {{ site.tax_number }}{% endif %}</div></header>
+<div class="bill-meta"><div><b>Bill {{ order.number }}</b><br>{{ order.placed_at|date:"j M Y, g:i A" }}<br>Delivery: {{ order.get_delivery_schedule_display }}</div><div><b>Bill to</b><br>{{ order.ship_name }}, {{ order.customer.phone }}<br>{{ order.address }}, {{ order.city }}</div></div>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{% for i in order.items.all %}<tr><td>{{ i.label }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price|floatformat:"-2g" }}</td><td>{{ i.line_total|floatformat:"0g" }}</td></tr>{% endfor %}</tbody></table>
+<div class="bill-total"><p><span>Subtotal</span><span>Rs {{ order.subtotal|floatformat:"0g" }}</span></p><p><span>Delivery</span><span>Rs {{ order.delivery_fee|floatformat:"0g" }}</span></p><p class="grand"><span>Total</span><span>Rs {{ order.total|floatformat:"0g" }}</span></p><p><span>Paid</span><span>Rs {{ order.paid|floatformat:"0g" }}</span></p><p><span>Balance</span><span>Rs {{ order.balance|floatformat:"0g" }}</span></p></div>
+{% if order.status == 'cancelled' %}<h2 class="center">CANCELLED</h2>{% endif %}
+<p class="center">{{ site.invoice_note }}</p>
+</body></html>

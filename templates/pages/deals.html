@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Deals &amp; offers{% endblock %}
+{% block content %}<section class="wrap section"><h1 class="serif">Deals &amp; offers</h1><div class="grid two">
+{% for b in banners %}<article class="slide hero-banner banner-{{ b.brand }}{% if b.image %} has-img{% endif %}">{% if b.image %}<img src="{{ b.image.url }}" alt="">{% endif %}<div><h2 class="serif">{{ b.title }}</h2><p>{{ b.subtitle }}</p>{% if b.ends_at %}<small>Ends {{ b.ends_at|date:"j M Y, g:i A" }}</small>{% endif %}<p><a class="btn btn-dark" href="{{ b.target }}">{{ b.button_text|default:"Shop now" }}</a></p></div></article>
+{% empty %}<p>No live deals right now.</p>{% endfor %}</div></section>{% endblock %}

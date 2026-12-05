@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block robots %}noindex{% endblock %}
+{% block content %}<section class="wrap section narrow center">{% if done %}<h1 class="serif">{% if confirming %}Subscription confirmed{% else %}You are unsubscribed{% endif %}</h1>{% else %}<h1 class="serif">{% if confirming %}Confirm your subscription{% else %}Unsubscribe from emails{% endif %}</h1><form method="post">{% csrf_token %}<button class="btn btn-dark">{% if confirming %}Confirm{% else %}Unsubscribe{% endif %}</button></form>{% endif %}</section>{% endblock %}

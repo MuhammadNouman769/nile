@@ -1,0 +1,4 @@
+{% extends "dashboard/base.html" %}
+{% block content %}<h1>{% if product %}Edit {{ product.name }}{% else %}New product{% endif %}</h1>
+{% if product.images.all %}<div class="card pad-s row">{% for i in product.images.all %}<div class="center"><img class="mini big-mini" src="{{ i.image.url }}" alt=""><br><small>{% if i.is_360 %}360°{% else %}Photo{% endif %}</small><form method="post" action="{% url 'dashboard:image_delete' i.pk %}" data-confirm="Remove this image?">{% csrf_token %}<button class="link-btn">Remove</button></form></div>{% endfor %}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card pad form-grid gap-top" data-full>{% csrf_token %}{% include "includes/form.html" %}<div><button class="btn btn-dark">Save product</button></div></form>{% endblock %}

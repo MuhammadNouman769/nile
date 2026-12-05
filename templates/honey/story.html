@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Honey Story · Natural Honey{% endblock %}
+{% block content %}
+<section class="story-hero center"><p class="eyebrow amber">Everything about our honey</p><h1 class="serif">The story inside<br>every <i>golden jar</i></h1></section>
+<section class="wrap"><ol class="grid five hexes">
+<li><span class="hex">1</span><h3 class="serif">The flowers</h3><p class="muted">Where bees collect nectar. [Region and flowers]</p></li>
+<li><span class="hex">2</span><h3 class="serif">The hive</h3><p class="muted">Bees turn nectar into honey and seal the comb.</p></li>
+<li><span class="hex">3</span><h3 class="serif">Harvest</h3><p class="muted">Ready frames are collected. [Season and method]</p></li>
+<li><span class="hex">4</span><h3 class="serif">Straining</h3><p class="muted">Wax and bits are removed. [Heating policy]</p></li>
+<li><span class="hex">5</span><h3 class="serif">Jar and seal</h3><p class="muted">Filled, sealed and batch-labelled.</p></li></ol></section>
+<section class="wrap section" id="trace"><div class="card pad"><h2 class="serif">Trace your jar</h2>
+<form method="get" action="#trace" class="inline"><input name="batch" value="{{ number }}" placeholder="Batch number (demo: DEMO-001)" aria-label="Batch number" required><button class="btn btn-honey">Trace</button></form>
+{% if batch %}<table><tr><td>Region</td><td><b>{{ batch.region }}</b></td></tr><tr><td>Harvest</td><td><b>{{ batch.harvest_month }}</b></td></tr><tr><td>Packed on</td><td><b>{{ batch.packed_on|default:"-" }}</b></td></tr>{% if batch.lab_report %}<tr><td>Lab report</td><td><a href="{{ batch.lab_report.url }}">Open</a></td></tr>{% endif %}</table>
+{% elif number %}<p>No batch found for “{{ number }}”.</p>{% endif %}</div></section>
+<section class="wrap"><h2 class="serif">Honey guide</h2><div class="grid four">
+<div class="card pad"><h3 class="serif amber">Storage</h3><p>Keep the lid closed, at room temperature, away from direct sun.</p></div>
+<div class="card pad"><h3 class="serif amber">Crystallisation</h3><p>Honey can turn grainy over time. Place the jar in warm, not boiling, water to soften it.</p></div>
+<div class="card pad"><h3 class="serif amber">How to enjoy</h3><p>With warm drinks, breakfast, yoghurt and desserts.</p></div>
+<div class="card pad"><h3 class="serif amber">Important</h3><p>Do not give honey to babies under 1 year old.</p></div></div></section>
+{% endblock %}

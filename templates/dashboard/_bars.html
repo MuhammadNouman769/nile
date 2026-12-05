@@ -1,0 +1,1 @@
+{% load humanize %}{% for b in bars %}<div class="bar"><div class="row between"><b>{{ b.label }}</b><span>Rs {{ b.value|floatformat:"0g" }}</span></div><div class="track"><i class="{{ tone }}" style="width:{{ b.pct|stringformat:'s' }}%"></i></div></div>{% empty %}<p class="muted">No data for these filters.</p>{% endfor %}

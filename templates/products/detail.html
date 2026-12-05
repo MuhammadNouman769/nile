@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block description %}{{ product.meta_description|default:product.tagline }}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ product_json }}</script>{% endblock %}
+{% block content %}
+<section class="wrap section detail">
+  <div>
+    <div class="stage-box {{ product.brand }}" id="viewer">
+      <img id="main-image" src="{{ product.image_url }}" alt="{{ product.name }}" draggable="false">
+      <span class="pour" id="pour"></span>
+    </div>
+    {% if frames|length > 1 %}<p class="center muted">Drag the picture to rotate 360°.</p>{{ frames|json_script:"frames" }}{% endif %}
+    <div class="thumbs">{% for i in photos %}<button type="button" data-src="{{ i.image.url }}"><img src="{{ i.image.url }}" alt="Photo {{ forloop.counter }}"></button>{% endfor %}</div>
+  </div>
+  <div>
+    <p class="eyebrow">{{ product.get_brand_display }}</p><h1 class="serif">{{ product.name }}</h1>
+    {% if review_block.total %}<p><a class="rating-link" href="#reviews"><span class="stars" aria-hidden="true">{% for s in "12345" %}<i{% if forloop.counter <= review_block.stars %} class="full"{% endif %}>★</i>{% endfor %}</span> {{ review_block.average|floatformat:1 }} · {{ review_block.total }} review{{ review_block.total|pluralize }}{% if review_block.has_sample %} (includes samples){% endif %}</a></p>{% endif %}
+    {% if product.sell_single %}<p class="big price">Rs {{ product.price|floatformat:"0g" }} <small class="muted">per {{ product.unit_word }}</small></p>{% else %}<p class="big price">From Rs {{ product.from_price|floatformat:"0g" }} <small class="muted">sold in bundles</small></p>{% endif %}
+    <p>{{ product.description }}</p><p class="muted">Size: {{ product.size }}{% if product.litres %} · {{ product.litres|floatformat:"-2" }} L per bottle{% endif %}{% if product.max_qty %} · Maximum {{ product.max_qty }} {{ product.unit_word }}s per order{% endif %}</p>
+    <p class="tags">{% for t in product.tag_list %}<span class="tagchip">{{ t }}</span>{% endfor %}</p>
+    {% if product.orderable %}
+    {% for b in product.active_bundles %}<form method="post" action="{% url 'orders:bundle_add' b.pk %}" class="card bundle-line">{% csrf_token %}<div class="grow"><b>{{ b.name }}</b><br><small class="muted">{{ b.bottles }} {{ product.unit_word }}s · Rs {{ b.price|floatformat:"0g" }}{% if b.saving %} · save Rs {{ b.saving|floatformat:"0g" }}{% endif %}</small></div><input class="qty" type="number" name="qty" value="1" min="1" max="999" aria-label="Number of bundles: {{ b.name }}"><button class="btn btn-brand">Add bundle</button></form>{% endfor %}
+    {% if product.sell_single %}<form method="post" action="{% url 'orders:cart_add' product.pk %}" class="inline gap-top">{% csrf_token %}<label>Single {{ product.unit_word }}s <input class="qty" type="number" name="qty" value="{{ product.min_qty }}" min="1" max="{{ product.order_limit }}"></label><button class="btn btn-line">Add to cart</button></form>{% endif %}
+    {% else %}<p><b>Out of stock</b></p>{% endif %}
+    <p><button type="button" class="btn btn-line" id="pour-btn">{% if product.brand == 'honey' %}Drizzle honey{% else %}Pour water{% endif %}</button></p>
+  </div>
+</section>
+<section class="wrap section" id="reviews"><h2 class="serif">Reviews</h2>
+{% if review_block.total %}{% include "includes/review_summary.html" with stats=review_block %}{% endif %}
+<div class="grid two review-layout gap-top"><div class="review-stack">{% for r in review_block.items %}{% include "includes/review_card.html" %}{% empty %}<p class="muted">No reviews yet. Write the first one.</p>{% endfor %}</div>
+<form method="post" action="{{ product.get_absolute_url }}#write" class="card pad self-start" id="write">{% csrf_token %}<h3 class="serif">Write a review</h3>{% include "includes/form.html" %}<button class="btn btn-brand">Send review</button><p class="muted">Shows after our team approves it.</p></form></div></section>
+<section class="wrap section"><h2 class="serif">You may also like</h2><div class="grid four">{% for p in related %}{% include "includes/product_card.html" %}{% endfor %}</div></section>
+{% endblock %}

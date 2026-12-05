@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="hero-title"><p class="eyebrow">{{ site.company_name }} · Two brands, one doorstep</p><h1 class="serif">Pure <i class="blue">water</i>. Real <i class="amber">honey</i>.</h1></section>
+<section class="split wrap">
+  <div class="panel panel-water ripple-zone">
+    <div><img class="panel-logo" src="{% static 'images/branding/aquanile.svg' %}" alt="AquaNile"><h2>Fresh from<br>our plant.</h2><p class="muted">Bottles for home and bulk water for business.</p><a class="btn btn-water" href="{% url 'water:store' %}#order">Order water →</a></div>
+    <img class="panel-art float" src="{% static 'images/water/5l.svg' %}" alt="">
+  </div>
+  <div class="panel panel-honey drip-zone">
+    <div><img class="panel-logo" src="{% static 'images/branding/natural-honey.svg' %}" alt="Natural Honey"><h2 class="serif">Golden,<br>slow, honest.</h2><p class="muted">1 KG, half KG and Pao jars.</p><a class="btn btn-honey" href="{% url 'honey:store' %}">Shop honey →</a></div>
+    <img class="panel-art float" src="{% static 'images/honey/1kg.svg' %}" alt="">
+  </div>
+</section>
+{% include "includes/banners.html" %}
+<section class="wrap perks">
+  <div class="card"><b>Bottle by bottle</b><span>Choose size and number of bottles</span></div>
+  <div class="card"><b>Bundle prices</b><span>Lower price per bottle on larger orders</span></div>
+  <div class="card"><b>Home &amp; office</b><span>One time, daily, weekly or monthly</span></div>
+  <div class="card"><b>Printable bill</b><span>A4 or receipt size after you order</span></div>
+</section>
+<section class="wrap section"><h2 class="serif">Customer favourites</h2><div class="grid three">{% for p in featured %}{% include "includes/product_card.html" %}{% endfor %}</div></section>
+{% include "includes/reviews.html" %}
+{% if deal %}
+<section class="wrap"><div class="card deal"><div><p class="eyebrow">Deal of the day</p><h2 class="serif">{{ deal.title }}</h2><p class="muted">{{ deal.subtitle }}</p></div>
+{% if deal.ends_at %}<div class="countdown" data-end="{{ deal.ends_at|date:'c' }}"><span><b data-d>0</b>Days</span><span><b data-h>0</b>Hours</span><span><b data-m>0</b>Min</span><span><b data-s>0</b>Sec</span></div>{% endif %}
+<a class="btn btn-dark" href="{% url 'pages:deals' %}">See deal</a></div></section>
+{% endif %}
+{% endblock %}

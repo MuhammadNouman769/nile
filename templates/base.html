@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.company_name }}{% endblock %} | {{ site.company_name }}</title>
+  <meta name="description" content="{% block description %}{{ site.meta_description }}{% endblock %}">
+  <meta name="keywords" content="{{ site.meta_keywords }}">
+  <meta name="robots" content="{% block robots %}index,follow{% endblock %}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.company_name }}">
+  <meta property="og:title" content="{{ site.company_name }}">
+  <meta property="og:description" content="{{ site.meta_description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site_url }}{% static 'images/brand/og-image.jpg' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#07446b">
+  {% if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
+  <link rel="icon" href="{% static 'images/brand/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" href="{% static 'images/brand/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/brand/apple-touch-icon.png' %}">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="{% static 'fonts/manrope.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/water.css' %}">
+  <link rel="stylesheet" href="{% static 'css/honey.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+  <link rel="stylesheet" href="{% static 'css/nile.css' %}">
+  <script type="application/ld+json">{{ org_json }}</script>
+  {% block head %}{% endblock %}
+  {% if site.analytics_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.analytics_id|escapejs }}');</script>{% endif %}
+</head>
+<body class="theme-{{ brand|default:'main' }}">
+  {% include "includes/header.html" %}
+  {% include "includes/messages.html" %}
+  <main>{% block content %}{% endblock %}</main>
+  {% include "includes/footer.html" %}
+  <script src="{% static 'js/main.js' %}"></script><script src="{% static 'js/nile.js' %}"></script><script src="{% static 'js/navigation.js' %}" data-water="{% static 'images/brand/icon-192.png' %}" data-honey="{% static 'images/brand/icon-192.png' %}"></script>
+</body>
+</html>

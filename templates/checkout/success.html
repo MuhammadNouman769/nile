@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Order received{% endblock %}{% block robots %}noindex{% endblock %}
+{% block content %}<section class="wrap section center"><h1 class="serif">Order {{ order.number }} received</h1><p>Total Rs {{ order.total|floatformat:"0g" }}. Our team will contact you to confirm.</p><p class="row center-row"><a class="btn btn-dark" href="{% url 'orders:bill' %}" target="_blank">Print bill (A4)</a><a class="btn btn-line" href="{% url 'orders:bill' %}?size=80" target="_blank">Receipt (80 mm)</a><a class="btn btn-line" href="{% url 'pages:home' %}">Back to home</a></p></section>{% endblock %}

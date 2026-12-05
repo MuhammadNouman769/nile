@@ -1,0 +1,6 @@
+<div class="topbar"><span>{{ site.tagline }}</span><span>{% if site.phone %}<a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% endif %}{% if site.city %} · {{ site.city }}{% endif %}</span></div>
+<header class="site-head">
+  <a class="logos nile-logo" href="{% url 'pages:home' %}"><img src="{{ logo_url }}" alt="{{ site.company_name }}" width="578" height="574"></a>
+  {% include "includes/navbar.html" %}
+  <a class="btn btn-brand cart-link" href="{% url 'orders:cart' %}">Cart ({{ cart_count }})</a>
+</header>

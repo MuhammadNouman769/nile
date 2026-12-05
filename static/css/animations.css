@@ -1,0 +1,83 @@
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@keyframes fall{from{transform:translateY(0) scaleY(.6);opacity:1}to{transform:translateY(60px) scaleY(1.4);opacity:0}}
+.trail{position:fixed;pointer-events:none;z-index:99}
+.trail.water{width:22px;height:22px;margin:-11px;border:2px solid #0284c7;border-radius:50%;animation:ripple .8s ease-out forwards}
+.trail.honey{width:9px;height:13px;margin:8px;border-radius:50% 50% 55% 55%;background:#e8930c;animation:fall .9s ease-in forwards}
+.drip{position:absolute;right:21%;top:200px;width:10px;height:16px;border-radius:50% 50% 55% 55%;background:#f0a012;animation:fall 1.8s ease-in infinite}
+.pour{position:absolute;left:calc(50% - 6px);top:0;width:12px;height:0;border-radius:12px;opacity:0}
+.water .pour{background:#0ea5e9} .honey .pour{background:#c97506}
+.pour.go{animation:pour 1.6s ease-in}
+@keyframes pour{0%{height:0;opacity:1}60%{height:55%;opacity:1}100%{height:55%;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- animated page changes ---- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:200;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#0ea5e9,#f59e0b);opacity:0;pointer-events:none}
+.progress.on{opacity:1;transform:scaleX(.85);transition:transform 2.5s cubic-bezier(.1,.7,.2,1)}
+.veil{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;transform:translateY(calc(100% + 130px));visibility:hidden;pointer-events:none}
+.veil svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:120px} .veil img{width:110px;height:130px;animation:pulse .9s ease-in-out infinite}
+.veil.water,.veil.main{background:linear-gradient(#e0f4ff,#bde7fd)} .veil.water path,.veil.main path{fill:#e0f4ff}
+.veil.honey{background:linear-gradient(#fff2cc,#ffdf85)} .veil.honey path{fill:#fff2cc}
+.veil.show{visibility:visible;animation:veil-in .5s cubic-bezier(.65,0,.25,1) forwards}
+.veil.show.out{animation:veil-out .5s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes veil-in{from{transform:translateY(calc(100% + 130px))}to{transform:translateY(0)}}
+@keyframes veil-out{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+@keyframes pulse{50%{transform:scale(1.14) translateY(-8px)}}
+body.leaving main{opacity:.35;transition:opacity .18s}
+main{animation:page-in .55s ease-out}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
+
+/* ---- scroll reveal (uses translate/scale so hover transforms still work) ---- */
+.reveal{opacity:0;translate:0 34px;transition:opacity .6s ease var(--delay,0ms),translate .7s cubic-bezier(.2,.8,.2,1) var(--delay,0ms),transform .35s,box-shadow .35s,flex-grow .6s}
+.reveal.in{opacity:1;translate:0 0}
+
+/* ---- buttons, cart, messages ---- */
+.btn,.chip{transition:transform .2s,box-shadow .2s,background-color .25s,color .25s}
+.btn:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,31,51,.16)} .btn:active,.chip:active{transform:scale(.96)}
+.btn.loading{position:relative;color:transparent!important;pointer-events:none}
+.btn.loading::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid #64748b;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tap{position:fixed;z-index:140;width:16px;height:16px;margin:-8px;border-radius:50%;background:rgba(14,165,233,.45);pointer-events:none;animation:ripple .55s ease-out forwards}
+.fly{position:fixed;z-index:160;object-fit:contain;pointer-events:none;margin:0}
+.bump{animation:bump .6s cubic-bezier(.3,2,.4,1)}
+@keyframes bump{40%{scale:1.25}}
+.messages{position:fixed;right:16px;bottom:16px;z-index:120;width:min(380px,100% - 32px);margin:0}
+.msg{box-shadow:0 14px 36px rgba(11,31,51,.18);animation:toast-in .45s cubic-bezier(.2,1.3,.4,1)}
+.msg.bye{opacity:0;translate:60px 0;transition:.4s}
+@keyframes toast-in{from{opacity:0;translate:80px 0}}
+.dash>p.msg{position:static}
+
+/* ---- feature effects ---- */
+.bubble{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(2,132,199,.55);background:rgba(255,255,255,.55);pointer-events:none;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translate(18px,-440px);opacity:0}}
+.water-hero{position:relative;overflow:hidden}
+#main-image{transition:opacity .2s,scale .2s} #main-image.swap{opacity:0;scale:.94}
+.stage-box.splash img{animation:wobble 1s ease}
+@keyframes wobble{25%{rotate:-4deg}50%{rotate:3deg}75%{rotate:-1.5deg}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{opacity:0;scale:.7}}
+.flip{display:inline-block;animation:flip .4s ease}
+@keyframes flip{from{transform:translateY(-10px);opacity:0}}
+.slide:not([hidden]){animation:slide-in .7s ease}
+@keyframes slide-in{from{opacity:0;translate:40px 0}}
+.faq[open] p{animation:open .4s ease}
+@keyframes open{from{opacity:0;translate:0 -10px}}
+.line{animation:open .45s ease both}
+.hex{transition:transform .35s,filter .35s} .hexes li:hover .hex{transform:rotate(6deg) scale(1.1);filter:brightness(1.08)}
+.arches .art{transition:box-shadow .35s} .arches .product:hover .art{box-shadow:0 0 0 3px #f5b52e,0 20px 44px rgba(232,147,12,.35)}
+.foot-logos{position:relative}
+.foot-logos::after{content:"🐝";position:absolute;left:0;top:-22px;animation:bee 12s ease-in-out infinite}
+@keyframes bee{25%{translate:140px -12px}50%{translate:270px 8px;scale:-1 1}75%{translate:130px -6px;scale:-1 1}}
+
+/* ---- dashboard ---- */
+.chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.track i{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.pie{animation:pie .9s cubic-bezier(.2,.9,.3,1)}
+@keyframes pie{from{rotate:-180deg;scale:.4;opacity:0}}
+.admin tr{animation:open .4s ease both} .admin tr:nth-child(3){animation-delay:.05s} .admin tr:nth-child(4){animation-delay:.1s} .admin tr:nth-child(5){animation-delay:.15s} .admin tr:nth-child(n+6){animation-delay:.2s}
+.admin tr:hover td{background:#f5faff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}.chart .draw{stroke-dashoffset:0}.veil,.bubble,.foot-logos::after{display:none}}

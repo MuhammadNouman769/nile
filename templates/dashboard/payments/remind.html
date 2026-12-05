@@ -1,0 +1,2 @@
+{% extends "dashboard/base.html" %}
+{% block content %}<h1>Reminder for {{ order.customer.name }}</h1><div class="card pad"><p>{{ text }}</p><a class="btn btn-dark" href="{{ link }}" target="_blank" rel="noopener">Open in WhatsApp</a><p class="muted">The message is not sent automatically. Press send in WhatsApp.</p><a href="{% url 'dashboard:payments' %}">← Back to dues</a></div>{% endblock %}

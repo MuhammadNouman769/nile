@@ -1,0 +1,4 @@
+<details class="card filter-panel" {% if query %}open{% endif %}><summary><b>Filters</b> <span class="muted">{{ f.start|date:"j M Y" }} – {{ f.end|date:"j M Y" }}</span></summary>
+<form method="get" class="filter-grid">{% for field in f.form %}<label>{{ field.label }}{{ field }}</label>{% endfor %}
+<div class="inline"><button class="btn btn-dark">Apply</button><a class="btn btn-line" href="{{ request.path }}">Reset</a></div></form></details>
+{% with tags=f.tags %}{% if tags %}<div class="active-row">{% for t in tags %}<a class="active-tag" href="{{ t.remove }}">{{ t.label }} ✕</a>{% endfor %}<a class="link-clear" href="{{ request.path }}">Clear all</a></div>{% endif %}{% endwith %}

@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Dashboard{% endblock %} · Nile Admin</title><meta name="robots" content="noindex"><link rel="icon" href="{% static 'images/brand/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}"><link rel="stylesheet" href="{% static 'css/animations.css' %}"><link rel="stylesheet" href="{% static 'css/dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/nile.css' %}"></head>
+<body class="theme-main admin">
+<aside class="side">
+  <div class="side-top"><a class="side-logo" href="{% url 'dashboard:overview' %}"><img src="{{ logo_url }}" alt="{{ site.company_name }}"></a><button type="button" class="btn btn-line side-toggle" aria-expanded="false">Menu</button></div>
+  {% with v=request.resolver_match.url_name %}<nav>
+  <a href="{% url 'dashboard:overview' %}" {% if v == 'overview' %}class="on"{% endif %}>Overview &amp; analytics</a>
+  <a href="{% url 'dashboard:orders' %}" {% if 'order' in v %}class="on"{% endif %}>Orders</a>
+  <a href="{% url 'dashboard:products' %}" {% if 'product' in v %}class="on"{% endif %}>Products</a>
+  <a href="{% url 'dashboard:bundles' %}" {% if 'bundle' in v %}class="on"{% endif %}>Bundles</a>
+  <a href="{% url 'dashboard:inventory' %}" {% if v == 'inventory' %}class="on"{% endif %}>Inventory</a>
+  <a href="{% url 'dashboard:customers' %}" {% if 'customer' in v %}class="on"{% endif %}>Customers</a>
+  {% if finance %}<a href="{% url 'dashboard:analytics' %}" {% if v == 'analytics' %}class="on"{% endif %}>Sales analytics</a>
+  <a href="{% url 'dashboard:payments' %}" {% if v == 'payments' %}class="on"{% endif %}>Payments &amp; dues</a>
+  <a href="{% url 'dashboard:expenses' %}" {% if v == 'expenses' %}class="on"{% endif %}>Expenses</a>
+  <a href="{% url 'dashboard:ledger' %}" {% if v == 'ledger' %}class="on"{% endif %}>Cash ledger</a>{% endif %}
+  <a href="{% url 'dashboard:banners' %}" {% if 'banner' in v %}class="on"{% endif %}>Banners &amp; deals</a>
+  <a href="{% url 'dashboard:reviews' %}" {% if v == 'reviews' %}class="on"{% endif %}>Reviews</a>
+  <a href="{% url 'dashboard:inbox' %}" {% if v == 'inbox' %}class="on"{% endif %}>Inbox</a>
+  {% if finance %}<a href="{% url 'dashboard:subscribers' %}" {% if v == 'subscribers' %}class="on"{% endif %}>Subscribers</a>
+  <a href="{% url 'dashboard:settings' %}" {% if v == 'settings' %}class="on"{% endif %}>Site settings</a>{% endif %}
+  <a href="/django-admin/" data-full>FAQs, policies, cities</a><a href="{% url 'pages:home' %}" data-full>View website</a></nav>{% endwith %}
+  <form method="post" action="{% url 'accounts:logout' %}" data-full>{% csrf_token %}<button class="btn btn-line">Log out</button></form>
+</aside>
+<main class="dash">{% include "includes/messages.html" %}{% block content %}{% endblock %}</main>
+<script src="{% static 'js/main.js' %}"></script><script src="{% static 'js/nile.js' %}"></script><script src="{% static 'js/navigation.js' %}" data-water="{% static 'images/brand/icon-192.png' %}" data-honey="{% static 'images/brand/icon-192.png' %}"></script>
+</body></html>

@@ -1,0 +1,17 @@
+.panel-honey{background:linear-gradient(160deg,#fffdf7,#ffecbb)} .panel-honey h2{color:#3d1f02}
+.honey-hero{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:40px clamp(16px,6vw,90px);min-height:520px;background:#fffaee}
+.honey-hero h1{font-size:clamp(42px,6.4vw,82px);color:#35190a} .honey-hero h1 i,.story-hero i{color:#b96d03} .honey-hero .muted{margin-bottom:22px}
+.jar-stage{position:relative;height:440px;background:radial-gradient(circle at 50% 55%,#ffe29a 0,#fff0c8 35%,transparent 66%)} .jar-stage .jar{position:absolute;left:50%;margin-left:-175px;bottom:10px;height:390px} .jar-stage .dipper{position:absolute;right:4%;top:0;height:270px;transform:rotate(32deg)}
+.arches .product{border:0;box-shadow:none;text-align:center} .arches .art{height:360px;border-radius:220px 220px 24px 24px} .arches .row{justify-content:center}
+.finder{padding:40px;border-radius:30px;background:#35190a;color:#fff4d8} .finder button{min-height:48px;padding:0 24px;border-radius:99px;border:1px solid #b9884a;background:transparent;color:inherit;font:800 14px Manrope,sans-serif;cursor:pointer} .finder button.on{background:var(--gold);color:#241200} .finder .big{margin-top:16px;min-height:34px}
+.story-hero{padding:60px 16px 40px;background:linear-gradient(#fff6dd,#fff)} .story-hero h1{font-size:clamp(40px,6vw,70px);color:#35190a}
+.hexes{text-align:center} .hex{display:flex;align-items:center;justify-content:center;width:110px;height:124px;margin:0 auto 14px;font:500 34px Fraunces,serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#ffe7a8,#f5ab1e)}
+@media(max-width:760px){.honey-hero{grid-template-columns:1fr}.jar-stage{height:340px}.jar-stage .jar{height:300px;margin-left:-135px}.jar-stage .dipper{height:190px;right:0}.finder{padding:24px}}
+
+/* ---- live bees ---- */
+.honey-hero,.story-hero,.panel-honey{position:relative}
+.creatures.bees{z-index:5}
+.creatures.bees .creature svg{filter:drop-shadow(0 6px 5px rgba(61,31,2,.25))}
+.wing{fill:rgba(255,255,255,.78);stroke:rgba(61,31,2,.25);stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;animation:flap .09s linear infinite alternate}
+.wing.w2{animation-delay:.045s}
+@keyframes flap{from{transform:scaleY(1) rotate(-6deg)}to{transform:scaleY(.35) rotate(6deg)}}

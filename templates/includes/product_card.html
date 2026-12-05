@@ -1,0 +1,28 @@
+<article class="card product {{ p.brand }}">
+  {% if p.active_bundles %}<span class="ribbon">{% if p.sell_single %}Bundles available{% else %}Bundle pack{% endif %}</span>{% endif %}
+  <a class="art" href="{{ p.get_absolute_url }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" class="size-{{ p.size|slugify }}"></a>
+  <h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></h3>
+  <p class="muted">{{ p.tagline }}</p>
+  <div class="tags">{% for t in p.tag_list %}<span class="tagchip">{{ t }}</span>{% endfor %}</div>
+  {% with first=p.active_bundles|first %}
+  {% if p.sell_single %}<div class="meta"><b class="price">Rs {{ p.price|floatformat:"0g" }}</b><small class="muted">per {{ p.unit_word }}</small></div>
+  {% elif first %}<div class="meta"><b class="price">Rs {{ first.price|floatformat:"0g" }}</b><small class="muted">{{ first.name }} ({{ first.bottles }} {{ p.unit_word }}s)</small></div>{% endif %}
+  {% for b in p.active_bundles %}{% if p.sell_single or not forloop.first %}<small class="deal-line">{{ b.name }}: Rs {{ b.price|floatformat:"0g" }}</small>{% endif %}{% endfor %}
+  <div class="buy">
+    {% if not p.orderable %}<span class="muted">Out of stock</span>
+    {% elif p.sell_single %}
+    <form method="post" action="{% url 'orders:cart_add' p.pk %}" class="inline">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <input class="qty" type="number" name="qty" value="{{ p.min_qty }}" min="1" max="{{ p.order_limit }}" aria-label="Number of {{ p.unit_word }}s of {{ p.name }}">
+      <button class="btn {% if p.brand == 'honey' %}btn-honey{% else %}btn-water{% endif %}">Add</button>
+    </form>
+    {% elif first %}
+    <form method="post" action="{% url 'orders:bundle_add' first.pk %}" class="inline">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <input class="qty" type="number" name="qty" value="1" min="1" max="999" aria-label="Number of bundles of {{ p.name }}">
+      <button class="btn {% if p.brand == 'honey' %}btn-honey{% else %}btn-water{% endif %}">Add bundle</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endwith %}
+</article>

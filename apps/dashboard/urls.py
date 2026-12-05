@@ -1,0 +1,36 @@
+from django.urls import path
+from . import views as v
+
+app_name = "dashboard"
+urlpatterns = [
+    path("", v.overview, name="overview"),
+    path("orders/", v.orders, name="orders"),
+    path("orders/new/", v.order_new, name="order_new"),
+    path("orders/<int:pk>/", v.order_detail, name="order"),
+    path("orders/<int:pk>/update/", v.order_update, name="order_update"),
+    path("orders/<int:pk>/payment/", v.payment_add, name="payment_add"),
+    path("orders/<int:pk>/invoice/", v.invoice, name="invoice"),
+    path("orders/<int:pk>/remind/", v.remind, name="remind"),
+    path("payments/", v.payments, name="payments"),
+    path("payments/<int:pk>/reverse/", v.payment_reverse, name="payment_reverse"),
+    path("expenses/", v.expenses, name="expenses"),
+    path("expenses/<int:pk>/reverse/", v.expense_reverse, name="expense_reverse"),
+    path("ledger/", v.ledger, name="ledger"),
+    path("products/", v.products, name="products"),
+    path("products/new/", v.product_edit, name="product_new"),
+    path("products/<int:pk>/", v.product_edit, name="product_edit"),
+    path("images/<int:pk>/delete/", v.image_delete, name="image_delete"),
+    path("inventory/", v.inventory, name="inventory"),
+    path("bundles/", v.bundles, name="bundles"),
+    path("bundles/<int:pk>/", v.bundles, name="bundle_edit"),
+    path("analytics/", v.analytics, name="analytics"),
+    path("customers/", v.customers, name="customers"),
+    path("customers/<int:pk>/", v.customer_detail, name="customer"),
+    path("banners/", v.banners, name="banners"),
+    path("banners/<int:pk>/", v.banners, name="banner_edit"),
+    path("banners/<int:pk>/action/", v.banner_action, name="banner_action"),
+    path("subscribers/", v.subscribers, name="subscribers"),
+    path("reviews/", v.reviews, name="reviews"),
+    path("inbox/", v.inbox, name="inbox"),
+    path("settings/", v.site_settings, name="settings"),
+]

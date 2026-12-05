@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}
+{% block content %}<h1>Site settings</h1><p class="muted">Logo, address, social media, ordering limits and search settings.</p>
+<form method="post" enctype="multipart/form-data" data-full>{% csrf_token %}{{ form.non_field_errors }}
+{% for title, fields in form.groups %}<section class="card pad gap-top"><h2>{{ title }}</h2>{% if forloop.first %}<img class="logo-preview" src="{{ logo_url }}" alt="Current logo">{% endif %}<div class="form-grid">{% for field in fields %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}</div></section>{% endfor %}
+<p class="gap-top"><button class="btn btn-dark">Save settings</button></p></form>{% endblock %}

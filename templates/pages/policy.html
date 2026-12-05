@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}<article class="wrap section narrow"><a href="{% url 'pages:help' %}">← Help</a><h1 class="serif">{{ page.title }}</h1><p class="muted">Last updated {{ page.updated_at|date:"j F Y" }}</p><div class="card pad policy-body">{{ page.body|linebreaks }}</div></article>{% endblock %}

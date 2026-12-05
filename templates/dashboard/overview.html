@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<div class="row between"><h1>Business overview</h1><div class="row"><a class="btn btn-line" href="{% url 'dashboard:order_new' %}">+ Order</a>{% if finance %}<a class="btn btn-line" href="{% url 'dashboard:expenses' %}">+ Expense</a>{% endif %}<a class="btn btn-dark" href="{% url 'dashboard:orders' %}?{{ query }}&export=csv" data-full>Export orders CSV</a></div></div>
+{% include "dashboard/_filters.html" %}
+{% if new_quotes %}<p class="msg"><a href="{% url 'dashboard:inbox' %}">{{ new_quotes }} bulk quote request(s) waiting.</a></p>{% endif %}
+{% if finance %}<div class="kpis">
+<div class="card"><small>Sales ({{ k.orders }} orders)</small><b data-count="{{ k.sales|floatformat:0 }}">Rs {{ k.sales|floatformat:"0g" }}</b></div>
+<div class="card"><small>Paid on these orders</small><b class="good" data-count="{{ k.paid|floatformat:0 }}">Rs {{ k.paid|floatformat:"0g" }}</b></div>
+<div class="card"><small>Pending on these orders</small><b class="bad" data-count="{{ k.pending|floatformat:0 }}">Rs {{ k.pending|floatformat:"0g" }}</b></div>
+<div class="card"><small>Advance on open orders</small><b class="blue" data-count="{{ k.advance|floatformat:0 }}">Rs {{ k.advance|floatformat:"0g" }}</b></div>
+<div class="card"><small>Expenses in period</small><b class="amber" data-count="{{ k.expenses|floatformat:0 }}">Rs {{ k.expenses|floatformat:"0g" }}</b></div>
+<div class="card"><small>Net cash: Rs {{ k.cash_in|floatformat:"0g" }} in − {{ k.cash_out|floatformat:"0g" }} out</small><b data-count="{{ k.net_cash|floatformat:0 }}">Rs {{ k.net_cash|floatformat:"0g" }}</b></div></div>
+{% if f.item_level %}<p class="muted">Sales and charts count only the chosen products. Paid and pending cover the whole of each matching order.</p>{% endif %}
+<p class="muted">Net cash is not profit. Net cash and the money charts follow the dates; expenses also follow brand.</p>{% endif %}
+<div class="grid dash-3">
+{% if finance %}<section class="card pad-s span2"><div class="row between"><h2>Sales trend per {{ trend.unit }}</h2><span><span class="blue">● Water Rs {{ split.water|floatformat:"0g" }}</span> &nbsp; <span class="amber">● Honey Rs {{ split.honey|floatformat:"0g" }}</span></span></div>
+<svg viewBox="0 0 600 215" class="chart" role="img" aria-label="Daily sales of water and honey"><path d="M30 25H590M30 108H590M30 190H590" stroke="#e8eef4"/><polyline class="draw" pathLength="1" points="{{ trend.water }}" stroke="#0284c7"/><polyline class="draw" pathLength="1" points="{{ trend.honey }}" stroke="#d97706"/><text x="30" y="16">Peak Rs {{ trend.max }}</text><text x="30" y="209">{{ trend.start|date:"j M" }}</text><text x="590" y="209" text-anchor="end">{{ trend.end|date:"j M" }}</text></svg></section>{% endif %}
+<section class="card pad-s"><h2>Order status</h2><div class="pie" style="background:conic-gradient({{ status.gradient }})" role="img" aria-label="Order status chart"></div>{% for s in status.legend %}<div class="row between"><span><i class="dot" style="background:{{ s.color }}"></i> {{ s.label }}</span><b>{{ s.count }}</b></div>{% endfor %}</section>
+{% if finance %}<section class="card pad-s"><h2>City-wise sales</h2>{% include "dashboard/_bars.html" with bars=cities tone="dark" %}</section>{% endif %}
+<section class="card pad-s"><h2>Best sellers, last day of range</h2><table><tr><th>Product</th><th>Units</th></tr>{% for p in top_today %}<tr><td>{{ p.product__name }}</td><td>{{ p.units }}</td></tr>{% empty %}<tr><td colspan="2">No sales.</td></tr>{% endfor %}</table></section>
+<section class="card pad-s"><h2>Best sellers, last 7 days</h2><table><tr><th>Product</th><th>Units</th></tr>{% for p in top_week %}<tr><td>{{ p.product__name }}</td><td>{{ p.units }}</td></tr>{% empty %}<tr><td colspan="2">No sales.</td></tr>{% endfor %}</table></section>
+<section class="card pad-s span3"><div class="row between"><h2>City × product units on {{ day|date:"j M Y" }}</h2><form method="get" class="inline">{% for key, value in request.GET.items %}{% if key != 'day' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}<input type="date" name="day" value="{{ day|date:'Y-m-d' }}" aria-label="Day"><button class="btn btn-line">Show day</button></form></div>
+<div class="scroll"><table><tr><th>Product</th>{% for c in matrix.cities %}<th>{{ c }}</th>{% endfor %}<th>Total</th></tr>{% for r in matrix.rows %}<tr><td><b>{{ r.product }}</b></td>{% for n in r.cells %}<td>{{ n }}</td>{% endfor %}<td><b>{{ r.total }}</b></td></tr>{% empty %}<tr><td>No sales on this day.</td></tr>{% endfor %}</table></div></section>
+{% if finance %}<section class="card pad-s"><h2>Money came from</h2>{% include "dashboard/_bars.html" with bars=money_in tone="green" %}</section>
+<section class="card pad-s"><h2>Money went to</h2>{% include "dashboard/_bars.html" with bars=money_out tone="brown" %}</section>
+<section class="card pad-s"><h2>Oldest pending dues</h2><p class="muted">All dates · total Rs {{ dues_total|floatformat:"0g" }}</p><table>{% for o in dues %}<tr><td><a href="{% url 'dashboard:order' o.pk %}">{{ o.customer.name }}</a><br><small class="muted">{{ o.age }} days</small></td><td>Rs {{ o.due|floatformat:"0g" }}</td></tr>{% endfor %}</table><a href="{% url 'dashboard:payments' %}">See all →</a></section>{% endif %}
+<section class="card pad-s span3"><h2>Low-stock alerts</h2><div class="row">{% for p in low %}<a class="chip alert" href="{% url 'dashboard:product_edit' p.pk %}">{{ p.name }}: {{ p.stock }} left (reorder at {{ p.reorder_level }})</a>{% empty %}<span>All products are above reorder level.</span>{% endfor %}</div></section>
+</div>
+{% endblock %}

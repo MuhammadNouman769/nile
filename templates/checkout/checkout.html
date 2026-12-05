@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}{% block robots %}noindex{% endblock %}
+{% block content %}
+<section class="wrap section"><h1 class="serif">Checkout</h1><div class="grid two">
+<form method="post" class="card pad">{% csrf_token %}{% include "includes/form.html" %}<button class="btn btn-dark">Place order</button></form>
+<div class="card pad self-start"><h2>Order summary</h2>{% for l in lines %}<p class="row between"><span>{{ l.qty }} × {{ l.product.name }}{% if l.bundle %}, {{ l.bundle.name }}{% endif %}</span><span>Rs {{ l.total|floatformat:"0g" }}</span></p>{% endfor %}<p class="row between"><span>Delivery</span><span>Rs {{ fee|floatformat:"0g" }}</span></p><p class="row between big"><span>Total</span><span>Rs {{ total|floatformat:"0g" }}</span></p><p class="muted">No money is charged on this website. Payment is recorded by our team when received.</p></div></div></section>
+{% endblock %}

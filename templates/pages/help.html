@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Help and FAQs{% endblock %}
+{% block content %}<section class="help-hero center"><h1 class="serif">How can we help?</h1><input id="faq-search" type="search" placeholder="Search: delivery, payment, honey…" aria-label="Search questions">
+<p class="row center-row">{% for p in policies %}<a class="chip" href="{% url 'pages:policy' p.slug %}">{{ p.title }}</a>{% endfor %}</p></section>
+<section class="wrap section narrow">{% for f in faqs %}<details class="card faq"><summary>{{ f.question }}</summary><p>{{ f.answer|linebreaksbr }}</p></details>{% endfor %}<p id="faq-none" hidden>No matching question.</p></section>{% endblock %}

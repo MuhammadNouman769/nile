@@ -1,0 +1,15 @@
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav">
+  {% with v=request.resolver_match.view_name %}
+  <a href="{% url 'pages:home' %}" {% if v == 'pages:home' %}class="on"{% endif %}>Home</a>
+  <a href="{% url 'water:store' %}" {% if v == 'water:store' %}class="on"{% endif %}>Water</a>
+  <a href="{% url 'water:plant' %}" {% if v == 'water:plant' %}class="on"{% endif %}>Our Plant</a>
+  <a href="{% url 'honey:store' %}" {% if v == 'honey:store' %}class="on"{% endif %}>Honey</a>
+  <a href="{% url 'honey:story' %}" {% if v == 'honey:story' %}class="on"{% endif %}>Honey Story</a>
+  <a href="{% url 'pages:deals' %}" {% if v == 'pages:deals' %}class="on"{% endif %}>Deals</a>
+  <a href="{% url 'pages:reviews' %}" {% if v == 'pages:reviews' %}class="on"{% endif %}>Reviews</a>
+  <a href="{% url 'pages:about' %}" {% if v == 'pages:about' %}class="on"{% endif %}>About</a>
+  <a href="{% url 'pages:contact' %}" {% if v == 'pages:contact' %}class="on"{% endif %}>Contact</a>
+  <a href="{% url 'pages:help' %}" {% if v == 'pages:help' %}class="on"{% endif %}>Help</a>
+  {% endwith %}
+</nav>

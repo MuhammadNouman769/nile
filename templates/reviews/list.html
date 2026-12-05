@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Customer reviews{% endblock %}
+{% block content %}
+<section class="wrap section center"><p class="eyebrow {% if brand == 'honey' %}amber{% else %}blue{% endif %}">Reviews</p><h1 class="serif">What customers say</h1>
+<p class="row center-row"><a class="chip {% if not brand %}on{% endif %}" href="?">Both brands</a><a class="chip {% if brand == 'water' %}on{% endif %}" href="?brand=water">AquaNile Water</a><a class="chip {% if brand == 'honey' %}on{% endif %}" href="?brand=honey">Natural Honey</a></p></section>
+<section class="wrap">
+  {% include "includes/review_summary.html" %}
+  <p class="row gap-top"><a class="chip {% if not stars %}on{% endif %}" href="?brand={{ brand }}">All stars</a>{% for s in "54321" %}<a class="chip {% if stars == s %}on{% endif %}" href="?brand={{ brand }}&stars={{ s }}">{{ s }} ★</a>{% endfor %}</p>
+  <div class="grid three review-grid">{% for r in page %}{% include "includes/review_card.html" %}{% empty %}<p>No reviews match.</p>{% endfor %}</div>
+  {% if page.has_other_pages %}<p class="inline center-row gap-top">{% if page.has_previous %}<a class="chip" href="?brand={{ brand }}&stars={{ stars }}&page={{ page.previous_page_number }}">← Newer</a>{% endif %}<span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="chip" href="?brand={{ brand }}&stars={{ stars }}&page={{ page.next_page_number }}">Older →</a>{% endif %}</p>{% endif %}
+</section>
+<section class="wrap section"><div class="card pad center"><h2 class="serif">Write a review</h2><p class="muted">Choose the product you bought. Your review shows after approval.</p><p class="row center-row">{% for p in products %}<a class="chip" href="{{ p.get_absolute_url }}#write">{{ p.name }}</a>{% endfor %}</p></div></section>
+{% endblock %}

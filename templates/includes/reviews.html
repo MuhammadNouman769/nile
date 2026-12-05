@@ -1,0 +1,7 @@
+<section class="wrap section reviews-block" id="reviews">
+  <div class="row between"><h2 class="serif">{{ heading|default:"What customers say" }}</h2><a class="btn btn-line" href="{% url 'pages:reviews' %}{% if brand %}?brand={{ brand }}{% endif %}">All reviews →</a></div>
+  {% if review_block.total %}
+    {% include "includes/review_summary.html" with stats=review_block %}
+    <div class="grid three review-grid">{% for r in review_block.items %}{% include "includes/review_card.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">No reviews yet. Open a product and write the first one.</p>{% endif %}
+</section>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Our Plant · AquaNile{% endblock %}
+{% block content %}
+<section class="wrap section center"><p class="eyebrow blue">Inside the AquaNile plant</p><h1 class="big-head">Follow one drop,<br>from source to seal.</h1><p class="muted">Scroll or tap a stage to follow the drop.</p></section>
+<section class="wrap">
+  <div class="pipeline card"><div class="pipe"><span id="drop"></span></div></div>
+  <ol class="grid four stages">
+    {% for s in stages %}<li><button type="button" class="card stage" data-step="{{ forloop.counter0 }}"><span class="num">{{ forloop.counter }}</span><b>{{ s.title }}</b><span class="muted">{{ s.summary }}</span></button></li>{% endfor %}
+  </ol>
+  <p class="muted">Demo content: typical stages. Confirm the real plant process before launch.</p>
+</section>
+<section class="wrap section"><div class="card pad"><h2>Water quality report</h2><div class="scroll"><table><tr><th>Test</th><th>Our result</th><th>Reference limit</th><th>Tested on</th></tr>
+{% for t in tests %}<tr><td><b>{{ t.name }}</b></td><td>{{ t.result|default:"[Lab value]" }}</td><td>{{ t.limit|default:"[Limit]" }}</td><td>{{ t.tested_on|default:"[Date]" }}</td></tr>{% endfor %}</table></div>
+<a class="btn btn-water" href="{% url 'pages:contact' %}">Ask about a plant visit</a></div></section>
+{% endblock %}

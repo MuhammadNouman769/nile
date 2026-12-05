@@ -1,0 +1,15 @@
+<footer class="site-foot">
+  <div>
+    <span class="foot-badge"><img src="{{ logo_url }}" alt="{{ site.company_name }}" loading="lazy"></span>
+    <p class="muted">{{ site.address }}{% if site.city %}, {{ site.city }}{% endif %}<br>{{ site.phone }}{% if site.email %} · {{ site.email }}{% endif %}{% if site.hours %}<br>{{ site.hours }}{% endif %}</p>
+    <p class="socials">{% for name, url in site.social_links %}<a href="{{ url }}" rel="noopener" target="_blank">{{ name }}</a>{% endfor %}</p>
+  </div>
+  <div><b>Shop</b><a href="{% url 'water:store' %}">AquaNile water</a><a href="{% url 'water:store' %}#order">Order bottles</a><a href="{% url 'water:store' %}#bulk">Bulk quote</a><a href="{% url 'honey:store' %}">Natural honey</a><a href="{% url 'pages:deals' %}">Deals</a></div>
+  <div><b>Help</b><a href="{% url 'pages:help' %}">FAQs</a><a href="{% url 'pages:reviews' %}">Customer reviews</a><a href="{% url 'pages:policy' 'returns' %}">Returns policy</a><a href="{% url 'pages:policy' 'terms' %}">Terms of use</a><a href="{% url 'pages:policy' 'privacy' %}">Privacy policy</a></div>
+  <form method="post" action="{% url 'subscribers:subscribe' %}">{% csrf_token %}
+    <label for="foot-email"><b>New deals by email</b></label>
+    <div class="inline"><input id="foot-email" type="email" name="email" placeholder="Your email" required><button class="btn btn-dark">Subscribe</button></div>
+    <a class="muted" href="{% url 'accounts:login' %}">Staff login</a>
+  </form>
+  <p class="copyright">© {% now "Y" %} {{ site.company_name }}. All rights reserved.</p>
+</footer>

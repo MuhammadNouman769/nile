@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}AquaNile drinking water, order bottles{% endblock %}
+{% block content %}
+<section class="water-hero ripple-zone">
+  <div class="copy"><p class="eyebrow blue">AquaNile · Water Store</p><h1>Pure water,<br><span>better days.</span></h1><p class="muted">Choose your size. Order for home, office or events.</p><a class="btn btn-water" href="#order">Order bottles ↓</a> <a class="btn btn-line" href="#bulk">Bulk quote</a></div>
+  <div class="bottle-group" aria-hidden="true"><img class="b2 float" src="{% static 'images/water/1-5l.svg' %}" alt=""><img class="b1 float" src="{% static 'images/water/5l.svg' %}" alt=""><img class="b3 float" src="{% static 'images/water/half.svg' %}" alt=""></div>
+</section>
+<section class="wrap section" id="order">
+  <p class="eyebrow blue">Home · Office · Shop · Event</p><h2>Order bundles or bottles</h2><p class="muted">Choose how many bundles of each size you need. Where single bottles are sold, you can add those too.</p>
+  <form method="post" action="{% url 'orders:bulk_add' %}" class="builder">{% csrf_token %}<input type="hidden" name="next" value="/water/#order">
+    <div class="builder-rows">
+      {% for p in builder %}<div class="card builder-size">
+        <div class="builder-title"><img src="{{ p.image_url }}" alt=""><div><b>{{ p.size }}</b><small class="muted">{% if not p.orderable %}Out of stock{% elif not p.sell_single %}Sold in bundles{% else %}Bundles and single bottles{% endif %}{% if p.max_qty %} · Max {{ p.max_qty }} bottles per order{% endif %}</small></div></div>
+        {% for b in p.active_bundles %}<div class="builder-row" data-size="{{ b.bottles }}" data-price="{{ b.price }}" data-saving="{{ b.saving }}" data-litres="{{ p.litres }}">
+          <div class="info"><b>{{ b.name }}</b><small class="muted">{{ b.bottles }} bottles · Rs {{ b.price|floatformat:"0g" }}{% if b.saving %} · <span class="deal-line">save Rs {{ b.saving|floatformat:"0g" }}</span>{% endif %}</small></div>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer: {{ p.size }} {{ b.name }}">−</button><input type="number" name="bundle_{{ b.pk }}" value="0" min="0" max="999" data-min="1" aria-label="Number of bundles: {{ p.size }} {{ b.name }}" {% if not p.orderable %}disabled{% endif %}><button type="button" data-step="1" aria-label="More: {{ p.size }} {{ b.name }}">+</button></div></div>{% endfor %}
+        {% if p.sell_single %}<div class="builder-row" data-size="1" data-price="{{ p.price }}" data-saving="0" data-litres="{{ p.litres }}">
+          <div class="info"><b>Single bottle</b><small class="muted">Rs {{ p.price|floatformat:"0g" }} each · Min {{ p.min_qty }}</small></div>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer {{ p.size }} bottles">−</button><input type="number" name="qty_{{ p.pk }}" value="0" min="0" max="{{ p.order_limit }}" data-min="{{ p.min_qty }}" aria-label="Number of {{ p.size }} bottles" {% if not p.orderable %}disabled{% endif %}><button type="button" data-step="1" aria-label="More {{ p.size }} bottles">+</button></div></div>{% endif %}
+      </div>{% endfor %}
+    </div>
+    <aside class="card builder-sum"><h3>Your order</h3>
+      <p class="row between"><span>Bottles</span><b data-sum="bottles">0</b></p><p class="row between"><span>Litres</span><b data-sum="litres">0</b></p><p class="row between big"><span>Estimate</span><b data-sum="total">Rs 0</b></p>
+      <p class="muted" data-sum="saved"></p>
+      <label class="field">Delivery<select name="schedule"><option value="once">One time</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+      {% if site.min_water_bottles %}<p class="muted">Minimum water order: {{ site.min_water_bottles }} bottles.</p>{% endif %}
+      <button class="btn btn-water">Add to cart</button></aside>
+  </form>
+</section>
+<section class="wrap section" id="products"><h2>All water products</h2>
+  {% include "includes/filters.html" %}
+  <div class="grid cards">{% for p in products %}{% include "includes/product_card.html" %}{% empty %}<p>No bottles match these filters.</p>{% endfor %}</div>
+</section>
+{% include "includes/reviews.html" with heading="AquaNile reviews" %}
+<section class="wrap section" id="bulk">
+  <div class="bulk">
+    <div><p class="eyebrow">Large or repeat orders</p><h2>Need many bottles?</h2><p>Tell us the bottle size, the number of bottles and how often. Our team confirms the rate and delivery days.</p></div>
+    <form method="post" action="{% url 'water:store' %}#bulk" class="card">{% csrf_token %}{% include "includes/form.html" with form=quote_form %}<button class="btn btn-water">Request quote</button></form>
+  </div>
+</section>
+{% endblock %}
